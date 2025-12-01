@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AES + Visual Cryptography Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>AES + Visual Cryptography Demo</h1>
+
+    <form action="/encrypt" method="POST" enctype="multipart/form-data">
+      <input type="file" name="image" accept="image/*" required>
+      <button type="submit">Encrypt & Generate Shares</button>
+    </form>
+
+    <form action="/decrypt" method="POST" style="margin-top:20px;">
+      <button type="submit">Reconstruct & Decrypt</button>
+    </form>
+
+    {% if share1 and share2 %}
+      <h3>Generated Shares:</h3>
+      <img src="{{ url_for('static', filename=share1) }}" width="200">
+      <img src="{{ url_for('static', filename=share2) }}" width="200">
+    {% endif %}
+
+    {% if decrypted %}
+      <h3>Decrypted Image:</h3>
+      <img src="{{ url_for('static', filename=decrypted) }}" width="250">
+    {% endif %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AES + Visual Cryptography Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Encryption & Decryption Results</h1>
+
+  <h2>Files Generated:</h2>
+  <ul>
+    <li><strong>Cipher File (Binary):</strong> <a href="{{ url_for('static', filename=cipher_file) }}" target="_blank">{{ cipher_file }}</a></li>
+    <li><strong>Share 1:</strong> <a href="{{ url_for('static', filename=share1) }}" target="_blank">{{ share1 }}</a></li>
+    <li><strong>Share 2:</strong> <a href="{{ url_for('static', filename=share2) }}" target="_blank">{{ share2 }}</a></li>
+    <li><strong>Decrypted Image:</strong> <a href="{{ url_for('static', filename=decrypted) }}" target="_blank">{{ decrypted }}</a></li>
+  </ul>
+
+  <p>
+    <a href="{{ url_for('index') }}">⬅ Back to Home</a>
+  </p>
+</body>
+</html>
